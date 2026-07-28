@@ -1,0 +1,173 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-warning">
+
+            <h3>Edit Event</h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Event Title</label>
+
+                        <input type="text" name="title" class="form-control" value="{{ event.title }}" required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Category</label>
+
+                        <select name="category" class="form-control" required>
+
+                            <option {% if event.category=="Technical" %}selected{% endif %}>Technical</option>
+
+                            <option {% if event.category=="Cultural" %}selected{% endif %}>Cultural</option>
+
+                            <option {% if event.category=="Sports" %}selected{% endif %}>Sports</option>
+
+                            <option {% if event.category=="Workshop" %}selected{% endif %}>Workshop</option>
+
+                            <option {% if event.category=="Seminar" %}selected{% endif %}>Seminar</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Organizer</label>
+
+                        <input type="text" name="organizer" class="form-control" value="{{ event.organizer }}" required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Venue</label>
+
+                        <input type="text" name="venue" class="form-control" value="{{ event.venue }}" required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Event Date</label>
+
+                        <input type="date" name="event_date" class="form-control" value="{{ event.event_date }}"
+                            required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Event Time</label>
+
+                        <input type="time" name="event_time" class="form-control" value="{{ event.event_time }}"
+                            required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Entry Fee</label>
+
+                        <input type="number" step="0.01" name="entry_fee" class="form-control"
+                            value="{{ event.entry_fee }}" required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Maximum Participants</label>
+
+                        <input type="number" name="max_participants" class="form-control"
+                            value="{{ event.max_participants }}" required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Status</label>
+
+                        <select name="status" class="form-control">
+
+                            <option {% if event.status=="Upcoming" %}selected{% endif %}>Upcoming</option>
+
+                            <option {% if event.status=="Ongoing" %}selected{% endif %}>Ongoing</option>
+
+                            <option {% if event.status=="Completed" %}selected{% endif %}>Completed</option>
+
+                            <option {% if event.status=="Cancelled" %}selected{% endif %}>Cancelled</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Change Banner</label>
+
+                        <input type="file" name="banner" class="form-control">
+
+                    </div>
+
+                    {% if event.banner %}
+
+                    <div class="col-12 mb-3">
+
+                        <img src="{{ url_for('static', filename='uploads/events/' + event.banner) }}" width="200"
+                            class="img-thumbnail">
+
+                    </div>
+
+                    {% endif %}
+
+                    <div class="col-12 mb-3">
+
+                        <label>Description</label>
+
+                        <textarea name="description" rows="5" class="form-control"
+                            required>{{ event.description }}</textarea>
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <button class="btn btn-success">
+
+                            Update Event
+
+                        </button>
+
+                        <a href="{{ url_for('events') }}" class="btn btn-secondary">
+
+                            Cancel
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

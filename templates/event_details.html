@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-dark text-white">
+
+            <h3>{{ event.title }}</h3>
+
+        </div>
+
+        <div class="card-body">
+
+            {% if event.banner %}
+
+            <img src="{{ url_for('static', filename='uploads/events/' + event.banner) }}" class="img-fluid rounded mb-4"
+                style="max-height:350px;">
+
+            {% endif %}
+
+            <table class="table table-bordered">
+
+                <tr>
+                    <th>Category</th>
+                    <td>{{ event.category }}</td>
+                </tr>
+
+                <tr>
+                    <th>Organizer</th>
+                    <td>{{ event.organizer }}</td>
+                </tr>
+
+                <tr>
+                    <th>Date</th>
+                    <td>{{ event.event_date }}</td>
+                </tr>
+
+                <tr>
+                    <th>Time</th>
+                    <td>{{ event.event_time }}</td>
+                </tr>
+
+                <tr>
+                    <th>Venue</th>
+                    <td>{{ event.venue }}</td>
+                </tr>
+
+                <tr>
+                    <th>Entry Fee</th>
+                    <td>₹ {{ event.entry_fee }}</td>
+                </tr>
+
+                <tr>
+                    <th>Participants</th>
+                    <td>{{ event.participants|length }}/{{ event.max_participants }}</td>
+                </tr>
+
+                <tr>
+                    <th>Status</th>
+                    <td>{{ event.status }}</td>
+                </tr>
+
+                <tr>
+                    <th>Description</th>
+                    <td>{{ event.description }}</td>
+                </tr>
+
+            </table>
+
+            <h4 class="mt-4">Participants</h4>
+
+            <ul class="list-group">
+
+                {% for user in event.participants %}
+
+                <li class="list-group-item">
+
+                    {{ user.name }} ({{ user.email }})
+
+                </li>
+
+                {% else %}
+
+                <li class="list-group-item">
+
+                    No Participants Yet
+
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

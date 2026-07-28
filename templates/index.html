@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="text-center mt-5">
+
+    <h1 class="display-4">
+        Event Management System
+    </h1>
+
+    <p class="lead mt-3">
+
+        Manage all your events easily using Flask.
+
+    </p>
+
+    <hr>
+
+    {% if current_user.is_authenticated %}
+
+    <a href="{{ url_for('dashboard') }}"
+       class="btn btn-primary btn-lg">
+
+        Go to Dashboard
+
+    </a>
+
+    {% else %}
+
+    <a href="{{ url_for('register') }}"
+       class="btn btn-success">
+
+        Register
+
+    </a>
+
+    <a href="{{ url_for('login') }}"
+       class="btn btn-dark">
+
+        Login
+
+    </a>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

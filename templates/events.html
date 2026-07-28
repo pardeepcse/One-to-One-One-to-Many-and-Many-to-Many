@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-3">Manage Events</h2>
+
+<form method="GET">
+
+    <div class="input-group mb-3">
+
+        <input type="text" name="search" class="form-control" placeholder="Search Title / Category / Organizer / Status"
+            value="{{ search }}">
+
+        <button class="btn btn-primary">
+
+            Search
+
+        </button>
+
+    </div>
+
+</form>
+
+<table class="table table-bordered table-hover">
+
+    <thead class="table-dark">
+
+        <tr>
+
+            <th>Banner</th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Organizer</th>
+            <th>Venue</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Action</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for event in pagination.items %}
+
+        <tr>
+
+            <td>
+
+                {% if event.banner %}
+
+                <img src="{{ url_for('static', filename='uploads/events/' + event.banner) }}" class="img-thumbnail"
+                    style="width:120px;height:80px;object-fit:cover;">
+
+                {% else %}
+
+                no image
+
+                {% endif %}
+            </td>
+
+            <td>{{ event.title }}</td>
+
+            <td>{{ event.category }}</td>
+
+            <td>{{ event.organizer }}</td>
+
+            <td>{{ event.venue }}</td>
+
+            <td>{{ event.event_date }}</td>
+
+            <td>{{ event.event_time }}</td>
+
+            <td>
+
+                {% if event.status == "Upcoming" %}
+
+                <span class="badge bg-primary">
+                    {{ event.status }}
+                </span>
+
+                {% elif event.status == "Ongoing" %}
+
+                <span class="badge bg-warning text-dark">
+                    {{ event.status }}
+                </span>
+
+                {% elif event.status == "Completed" %}
+
+                <span class="badge bg-success">
+                    {{ event.status }}
+                </span>
+
+                {% else %}
+
+                <span class="badge bg-danger">
+                    {{ event.status }}
+                </span>
+
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                <a href="{{ url_for('edit_event', id=event.id) }}" class="btn btn-warning btn-sm">
+
+                    Edit
+
+                </a>
+
+                <a href="{{ url_for('delete_event', id=event.id) }}" class="btn btn-danger btn-sm">
+
+                    Delete
+
+                </a>
+
+                <a href="{{ url_for('join_event', id=event.id) }}" class="btn btn-success btn-sm">
+
+                    Join
+
+                </a>
+
+                <a href="{{ url_for('participants', id=event.id) }}" class="btn btn-info btn-sm">
+
+                    Participants
+
+                </a>
+
+                <a href="{{ url_for('event_details', id=event.id) }}" class="btn btn-primary btn-sm">
+                    Details
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+<nav>
+
+    <ul class="pagination">
+
+        {% for page in pagination.iter_pages() %}
+
+        {% if page %}
+
+        <li class="page-item {% if page==pagination.page %}active{% endif %}">
+
+            <a class="page-link" href="?page={{page}}&search={{search}}">
+
+                {{page}}
+
+            </a>
+
+        </li>
+
+        {% endif %}
+
+        {% endfor %}
+
+    </ul>
+
+</nav>
+
+{% endblock %}

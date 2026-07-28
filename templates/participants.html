@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2>{{ event.title }}</h2>
+
+    <h4>Participants</h4>
+
+    {% if event.participants %}
+
+    <table class="table table-bordered">
+
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+        </tr>
+
+        {% for user in event.participants %}
+
+        <tr>
+
+            <td>{{ user.name }}</td>
+
+            <td>{{ user.email }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+    <p>No participants joined yet.</p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
